@@ -1,0 +1,15 @@
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Build artifacts
+CflCdClkFix/build/
+*.o
+*.dSYM/
+
+# OpenCore logs & config backups
+opencore-*.txt
+*.bak
+config.plist.*
