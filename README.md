@@ -45,7 +45,7 @@ Complete, daily-driver **OpenCore 1.0.8** EFI configuration and custom Lilu plug
 | **Internal Microphone (Intel SST DMIC)** | ❌ | Hardware-connected to Intel cAVS/SST (`8086:02C8` / `IntcDMic`); unsupported on macOS. Use 3.5 mm jack, USB, or Bluetooth mic |
 | **Wi-Fi 6 & Bluetooth** | ✅ | `AirportItlwm` 2.3.0 (Ventura) + `IntelBluetoothFirmware` / `IntelBTPatcher` / `BlueToolFixup` (AirDrop / Continuity unavailable on Intel Wi-Fi) |
 | **Gigabit Ethernet (I219-LM)** | ✅ | `IntelMausi` 1.0.8 |
-| **S0ix Deep Idle / Sleep & Wake** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
+| **S0ix Deep Idle / Sleep & Wake** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `SSDT-GPRW.aml` (prevents `GPE 0x6D` / `XHC`/`XDCI` instant wake) + `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
 | **Battery Status & Power Management** | ✅ | `ECEnabler` + `SMCBatteryManager` + `SSDT-PLUG` XCPM |
 | **Keyboard & Circular Touchpad** | ✅ | `VoodooPS2Controller` + `VoodooI2C` + `VoodooRMI` (multi-touch gestures supported) |
 | **O2 Micro SDXC Card Reader** | ✅ | `SSDT-O2SD.aml` cold-boot init + `CtlnaSDXC` 1.9.0 |
@@ -94,7 +94,7 @@ make
 ## Included ACPI SSDTs & Kexts
 
 <details>
-<summary><strong>ACPI SSDTs (9 files)</strong></summary>
+<summary><strong>ACPI SSDTs (10 files)</strong></summary>
 
 | File | Purpose |
 | :--- | :--- |
@@ -107,6 +107,7 @@ make
 | `SSDT-O2SD.aml` | Cold-boot power/init for O2 Micro FuJin2 (`1217:8520`) SDXC reader |
 | `SSDT-DEEPIDLE.aml` | Exposes `_SB.LPS0` and `_GPE.LXEN` for `S0ixStandby.kext` |
 | `SSDT-ALSD.aml` | Enables DSDT ambient light sensor (`ACPI0008`) under Darwin |
+| `SSDT-GPRW.aml` | Disables `GPE 0x6D`/`0x0D` wake under Darwin (fixes `XDCI`/`XHC` instant wake while preserving lid/power-button wake) |
 
 </details>
 

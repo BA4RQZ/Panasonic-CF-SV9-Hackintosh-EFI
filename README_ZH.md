@@ -45,7 +45,7 @@
 | **内置麦克风（Intel SST DMIC）** | ❌ | 硬件直连 Intel cAVS/SST（`8086:02C8` / `IntcDMic`），macOS 无驱动；请使用 3.5mm 耳机麦、USB 或蓝牙麦克风 |
 | **Wi-Fi 6 与蓝牙** | ✅ | `AirportItlwm` 2.3.0（Ventura）+ `IntelBluetoothFirmware` / `IntelBTPatcher` / `BlueToolFixup`（Intel 网卡不支持隔空投送 AirDrop） |
 | **千兆有线网卡（I219-LM）** | ✅ | `IntelMausi` 1.0.8 |
-| **S0ix 深度睡眠与唤醒** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
+| **S0ix 深度睡眠与唤醒** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `SSDT-GPRW.aml`（屏蔽 `GPE 0x6D` / `XHC`/`XDCI` 即时唤醒）+ `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
 | **电池电量与 CPU 变频** | ✅ | `ECEnabler` + `SMCBatteryManager` + `SSDT-PLUG` 原生 XCPM |
 | **键盘与圆形触控板** | ✅ | `VoodooPS2Controller` + `VoodooI2C` + `VoodooRMI`（支持多指手势） |
 | **O2 Micro SDXC 读卡器** | ✅ | `SSDT-O2SD.aml` 冷启动初始化 + `CtlnaSDXC` 1.9.0 |
@@ -94,7 +94,7 @@ make
 ## 包含的 ACPI SSDT 与 Kext 列表
 
 <details>
-<summary><strong>ACPI SSDT（9 个）</strong></summary>
+<summary><strong>ACPI SSDT（10 个）</strong></summary>
 
 | 文件名 | 作用 |
 | :--- | :--- |
@@ -107,6 +107,7 @@ make
 | `SSDT-O2SD.aml` | O2 Micro FuJin2（`1217:8520`）SDXC 读卡器冷启动初始化 |
 | `SSDT-DEEPIDLE.aml` | 暴露 `_SB.LPS0` 与 `_GPE.LXEN` 以支持 `S0ixStandby.kext` |
 | `SSDT-ALSD.aml` | 在 Darwin 下启用 DSDT 环境光传感器 `ALSD`（`ACPI0008`） |
+| `SSDT-GPRW.aml` | 在 Darwin 下屏蔽 `GPE 0x6D`/`0x0D` 睡眠唤醒（根治 `XDCI`/`XHC` 瞬间弹醒，保留开盖与电源键唤醒） |
 
 </details>
 

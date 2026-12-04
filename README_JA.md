@@ -45,7 +45,7 @@
 | **内蔵マイク（Intel SST DMIC）** | ❌ | Intel cAVS/SST（`8086:02C8` / `IntcDMic`）直結のため macOS 非対応。3.5mm / USB / Bluetooth マイクをご利用ください |
 | **Wi-Fi 6 & Bluetooth** | ✅ | `AirportItlwm` 2.3.0（Ventura）+ `IntelBluetoothFirmware` / `IntelBTPatcher` / `BlueToolFixup`（Intel 無線のため AirDrop 非対応） |
 | **ギガビット有線 LAN（I219-LM）** | ✅ | `IntelMausi` 1.0.8 |
-| **S0ix ディープアイドル / スリープ復帰** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
+| **S0ix ディープアイドル / スリープ復帰** | ✅ | `S0ixStandby` 0.6.11 + `SSDT-DEEPIDLE.aml` + `SSDT-GPRW.aml`（`GPE 0x6D` / `XHC`/`XDCI` 即時復帰防止）+ `-s0ixd3 -s0ixlans0ix -s0ixhdapm -s0ixwifipm` |
 | **バッテリー残量 & 電源管理** | ✅ | `ECEnabler` + `SMCBatteryManager` + `SSDT-PLUG`（XCPM） |
 | **キーボード & ホイールパッド** | ✅ | `VoodooPS2Controller` + `VoodooI2C` + `VoodooRMI`（マルチタッチジェスチャー対応） |
 | **O2 Micro SDXC カードリーダー** | ✅ | `SSDT-O2SD.aml` 初期化 + `CtlnaSDXC` 1.9.0 |
@@ -94,7 +94,7 @@ make
 ## 収録 ACPI SSDT & Kext 一覧
 
 <details>
-<summary><strong>ACPI SSDT（9 ファイル）</strong></summary>
+<summary><strong>ACPI SSDT（10 ファイル）</strong></summary>
 
 | ファイル名 | 用途 |
 | :--- | :--- |
@@ -107,6 +107,7 @@ make
 | `SSDT-O2SD.aml` | O2 Micro FuJin2（`1217:8520`）SDXC リーダーのコールドブート初期化 |
 | `SSDT-DEEPIDLE.aml` | `S0ixStandby.kext` 用に `_SB.LPS0` と `_GPE.LXEN` を公開 |
 | `SSDT-ALSD.aml` | Darwin 環境で環境光センサー `ALSD`（`ACPI0008`）を有効化 |
+| `SSDT-GPRW.aml` | Darwin 環境で `GPE 0x6D`/`0x0D` からの即時復帰を無効化（`XDCI`/`XHC` 復帰ループ対策；蓋開閉・電源ボタン復帰は維持） |
 
 </details>
 
